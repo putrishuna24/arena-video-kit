@@ -1,0 +1,43 @@
+# Character Bible — copy the blocks VERBATIM into every prompt
+
+When the owner corrects a character, edit the block here first, then use the
+new version everywhere. Never paraphrase a block inside a prompt.
+
+---
+
+## 1. Pria Kartun (educational explainer series, 2D flat cartoon)
+
+CHARACTER BLOCK:
+Seorang pria kartun 2D gaya animasi edukasi, usia sekitar 20 tahun, rambut
+hitam pendek, memakai hoodie kuning dan celana biru, mata besar, ekspresi
+wajah lucu dan ekspresif, gaya gambar kartun datar berwarna cerah.
+
+VOICE BLOCK (Mode A):
+Narator adalah karakter itu sendiri, suara pria muda Indonesia yang ceria
+dan jelas, tempo bicara sedang, intonasi naik turun mengikuti ekspresi wajah.
+
+---
+
+## 2. Raka (blocky game-style horror/mystery series)
+
+CHARACTER BLOCK:
+Seorang anak laki-laki bergaya game blok (Roblox), kepala kotak, rambut hitam
+runcing berantakan, memakai hoodie biru dengan tali putih dan kantong depan,
+celana abu-abu, sepatu hitam putih. Lokasi utama: trotoar kota di malam hari,
+lampu jalan kuning, gedung-gedung dengan jendela menyala.
+
+VOICE BLOCK (Mode A):
+Narator pria Indonesia bersuara tenang dan pelan, tempo lambat, nada serius
+dan menegangkan, seperti membacakan cerita horor.
+
+---
+
+## 3. Laras (live-action style horror series)
+
+CHARACTER BLOCK:
+LARAS, wanita Indonesia dewasa 25 tahun, kulit putih cerah, rambut hitam
+panjang lurus, tahi lalat kecil di pipi kanan, memakai kaos hitam polos.
+
+VOICE BLOCK (Mode A):
+Narator wanita Indonesia bersuara lembut dan pelan, tempo lambat, nada
+menegangkan, sering berbisik di momen seram.

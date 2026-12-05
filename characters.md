@@ -16,6 +16,10 @@ VOICE BLOCK (Mode A):
 Narator adalah karakter itu sendiri, suara pria muda Indonesia yang ceria
 dan jelas, tempo bicara sedang, intonasi naik turun mengikuti ekspresi wajah.
 
+FILM MODE: this same voice block goes verbatim into every clip prompt and
+the character speaks on camera (see README, Film Mode). External fallback
+voice (tools/voice.py): id-ID-ArdiNeural.
+
 ---
 
 ## 2. Raka (blocky game-style horror/mystery series)

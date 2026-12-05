@@ -47,7 +47,51 @@ voice, same world.
   guaranteed identical every episode. Default to Mode B for any series that
   runs longer than 2 episodes.
 
-## Workflow per episode
+## Film Mode — one 1-minute film (use when the brief says FILM)
+
+A film is 6 clips x 10 seconds joined into ONE video of ~60 seconds.
+
+**Voice rule (owner's decision): the voice is Arena's own generated voice,
+the same in every clip.** Arena has no voice-lock setting — the voice is
+sampled fresh by the video model on every generation. The only way to keep
+it the same is discipline, all three together:
+1. The series VOICE BLOCK from `characters.md` copied **verbatim** into
+   every clip prompt, word for word. Never paraphrase it.
+2. All clips of a film generated **back-to-back in the same session**,
+   never spread across chats.
+3. The character speaks **on camera** (dialogue), not as an off-screen
+   narrator — a visible speaker anchors the generated voice.
+Even then the result is *very close*, never guaranteed identical. If a
+finished film's voice drifts audibly, that clip is regenerated, not patched.
+
+Workflow:
+1. **Script first.** The brief contains the full narration/dialogue for the
+   whole 60 seconds plus a per-clip beat table, already split per clip
+   (~22-25 words per 10s clip). Do not start generating before the script
+   is complete.
+2. **Generate the 6 clips back-to-back in this same session**, each prompt
+   carrying: the character block verbatim, the voice block verbatim, that
+   clip's dialogue lines in quotes, and the start frame = previous clip's
+   last frame (`tools/stitch.py lastframe`).
+3. **Track progress.** After each finished clip, append one line to
+   `progress.md` in the workspace (clip number, file name, last-frame file).
+   If the session dies or the daily quota (2 generations) runs out, the
+   next session reads `progress.md`, re-reads this playbook, and resumes
+   from the last finished clip — never restart from clip 1.
+4. **Join** all 6 clips: `tools/stitch.py join ... -o film-final.mp4`
+   (keep the generated audio — it IS the film's voice).
+5. Verify: total duration ~60s, every clip's character matches the block,
+   the voice sounds like one person across all 6 clips. Deliver
+   `film-final.mp4` plus the film's last frame.
+
+Quota reality: 6 clips = 6 generations = 3 days on one account. That is
+expected; the progress file is what makes a multi-day film possible.
+
+Fallback if the owner ever wants a *guaranteed identical* voice instead:
+render one external VO with `tools/voice.py` and mux it over silent clips
+(Mode B). Not the default — the default is Arena's own voice, above.
+
+## Workflow per episode (single clips / short series)
 
 1. Read the episode brief. Note: character block, narration text (verbatim),
    the 3 visual beats, and the start frame (last frame of the previous clip,

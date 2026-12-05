@@ -36,9 +36,16 @@ so a full episode costs ONE generation and has no chain drift.
 
 Rules:
 
-1. **Plain chat mode only.** Never use the template menu (animated short,
-   product ad, cinematic shot, etc.). Templates ignore this playbook and
-   return standard short clips of 10-13 seconds. Tested 2026-12-05.
+1. **Agent chat mode only.** Never use the template menu (animated short,
+   product ad, cinematic shot, etc.) and never paste the script into the
+   direct video-generation box on arena.ai/video. Both ignore this playbook:
+   templates return standard short clips of 10-13 seconds, and the direct
+   video box is a blind comparison arena — one prompt produces TWO videos
+   from two anonymous models (10s landscape and 15s vertical in the
+   2026-12-05 test), the model selector is disabled there, minimax-h3-max
+   is not guaranteed, and the whole script gets crammed into 10-15 seconds
+   of garbled narration. The long generations (15s, 30s) only ever came
+   from the agent route, where the agent itself drives the generation.
 2. **The paste is the whole job.** It contains the full script: every scene
    beat in order and every spoken line in quotes. Generate exactly that.
    Never invent extra narration, never drop a line, never reorder scenes.

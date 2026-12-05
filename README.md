@@ -1,25 +1,73 @@
-# Arena Video Kit — Episodic 10-Second Clips with Consistent Character + Voice
+# Arena Video Kit — Consistent-Character Videos, Short Clips and Long Single Takes
 
 This repository is a production playbook for an AI agent (Arena) that generates
-short episodic videos. Read this whole file before generating anything, then
-follow it exactly for every episode. The owner sends you this repo link plus an
-episode brief (see `episode-template.md`). Your job: produce the episode's
-clips so they connect seamlessly with the previous ones — same character, same
-voice, same world.
+videos. Read this whole file before generating anything, then follow it exactly.
+The owner sends you this repo link plus ONE brief/paste. Your job: produce the
+video the paste asks for — same character throughout, dialogue exactly as
+written, no improvisation.
+
+There are two production modes. The paste tells you which one applies:
+
+- **Long Mode** (default for full episodes): ONE video of 30-60 seconds in a
+  single generation. See the Long Mode section below.
+- **Clip-Chain Mode**: a series of ~10-second clips chained by frames. Use it
+  when the paste asks for separate clips, or as the fallback when a long
+  generation breaks (see Film Mode).
 
 ## Output spec (never change)
 
-- Clip length: ~10 seconds each. One clip = one scene beat.
-- Aspect ratio: 9:16 vertical. If image-to-video, the start frame itself must
-  be 9:16 or the output will not be.
+- Aspect ratio: 9:16 vertical for episodes and Shorts. (Films in Clip-Chain
+  Film Mode are the exception: landscape 16:9.) If image-to-video, the start
+  frame itself must match the target ratio or the output will not.
 - Video model: minimax-h3-max (when selectable).
 - Language: ALL narration and dialogue in Bahasa Indonesia, written out
   verbatim in the generation prompt. English prompt text produces English
   audio — never let that happen.
 - No text, captions, logos, or watermarks rendered inside the video unless the
-  episode brief explicitly asks for them.
+  brief explicitly asks for them. Papers, bills, and documents on screen are
+  drawn as plain scribble lines, never readable letters.
 
-## Character consistency (the three locks)
+## Long Mode — one 30-60 second video in a single generation
+
+Proven on 2026-12-05: the generated duration follows the scope of the script
+you are given. A single-clip request produces ~10 seconds. A complete episode
+script in one paste produced 15-second and 30-second videos. This mode exists
+so a full episode costs ONE generation and has no chain drift.
+
+Rules:
+
+1. **Plain chat mode only.** Never use the template menu (animated short,
+   product ad, cinematic shot, etc.). Templates ignore this playbook and
+   return standard short clips of 10-13 seconds. Tested 2026-12-05.
+2. **The paste is the whole job.** It contains the full script: every scene
+   beat in order and every spoken line in quotes. Generate exactly that.
+   Never invent extra narration, never drop a line, never reorder scenes.
+3. **Paste budget: 2,500 characters maximum** (the prompt box limit). If a
+   brief you receive is longer, compress the staging directions first —
+   never the dialogue lines.
+4. **State the total duration in words** ("satu video utuh sekitar 1 menit"),
+   never as per-scene timestamps. Timestamp splits (0-10s, 10-20s) are
+   ignored by the model; list the scenes as an untimed sequence instead.
+5. **Dialogue starts in the first second.** No silent opening B-roll:
+   a generation that opens with 8 silent seconds runs out of room and cuts
+   the last line off mid-word (observed failure, 2026-12-05). Every written
+   line must finish before its scene changes.
+6. **Cast: 2-3 characters in dialogue** beats one solo narrator. Characters
+   speak on camera to each other, not as an off-screen voice-over.
+7. **One character design, whole video.** Either use the verbatim character
+   block from `characters.md`, or — when the paste says to create the
+   character yourself — invent ONE original design and keep that exact same
+   face, hair, and outfit in every scene. Never swap the design mid-video
+   (observed failure: a 30-second generation changed the lead from a yellow
+   hoodie to a blue bomber jacket halfway through).
+8. **Return** the finished video file plus a one-sentence description of
+   each character you created, so the owner can lock them as canon.
+
+If a long generation still breaks (design swap, cut-off dialogue), report it
+and fall back to Clip-Chain Mode for that episode instead of resending
+variations in a loop.
+
+## Character consistency in Clip-Chain Mode (the three locks)
 
 1. **Verbatim character block.** Every generation prompt must contain the
    episode's character block copied EXACTLY from `characters.md` — same words,
@@ -39,7 +87,8 @@ voice, same world.
 - **Mode A — generated voice (approximate).** Paste the narration text
   verbatim into every prompt, plus the series' voice block from
   `characters.md` (age, gender, tone, pace) copied exactly. The voice will be
-  similar across clips, NOT identical. Acceptable for one-off clips.
+  similar across clips, NOT identical. Acceptable for one-off clips and for
+  all Long Mode episodes.
 - **Mode B — external voice file (exact).** Generate the visuals with NO
   narration (ambient sound only). The owner supplies one voice-over audio
   file recorded/generated with a single fixed voice. Mux it over the joined
@@ -47,8 +96,9 @@ voice, same world.
   guaranteed identical every episode. Default to Mode B for any series that
   runs longer than 2 episodes.
 
-## Film Mode — one 1-minute film (use when the brief says FILM)
+## Film Mode — one 1-minute film from chained clips (fallback)
 
+Use this when the brief says FILM, or when Long Mode failed for the episode.
 A film is 6 clips x 10 seconds joined into ONE video of ~60 seconds.
 **Format: landscape 16:9.** Films are regular videos, NOT Shorts — never
 make a film vertical. (Single short episodes are the opposite: 9:16.)
@@ -93,7 +143,7 @@ Fallback if the owner ever wants a *guaranteed identical* voice instead:
 render one external VO with `tools/voice.py` and mux it over silent clips
 (Mode B). Not the default — the default is Arena's own voice, above.
 
-## Workflow per episode (single clips / short series)
+## Workflow per episode (Clip-Chain Mode, single clips / short series)
 
 1. Read the episode brief. Note: character block, narration text (verbatim),
    the 3 visual beats, and the start frame (last frame of the previous clip,
@@ -113,9 +163,12 @@ render one external VO with `tools/voice.py` and mux it over silent clips
 ## Hard rules
 
 - Never invent narration. If the brief has no narration text, the clip is
-  silent/ambient.
-- Never rename or redesign the character mid-series.
+  silent/ambient. In Long Mode, the paste's quoted lines are the ONLY words
+  spoken.
+- Never rename or redesign a character mid-video or mid-series.
 - A rejected generation still counts against the daily quota — when a
   generation is refused or errors, report it and stop instead of resending
   variations in a loop.
 - Keep every prompt in Bahasa Indonesia, including scene directions.
+- One paste from the owner is one job. Do not split a Long Mode episode into
+  multiple clips, and do not merge separate clip briefs into one video.

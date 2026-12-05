@@ -74,6 +74,31 @@ If a long generation still breaks (design swap, cut-off dialogue), report it
 and fall back to Clip-Chain Mode for that episode instead of resending
 variations in a loop.
 
+## Verified Arena facts (official docs + live tests, 2026-12-05)
+
+Source: help.arena.ai, "How to Generate Videos with Video Arena", plus two
+live test runs on 2026-12-05.
+
+- Video Arena is **Battle mode only**: every prompt generates two videos
+  from two anonymous models. There is no Direct or Side-by-Side mode for
+  video, so no specific model (e.g. minimax-h3-max) can be selected.
+- Docs: "Generated videos are typically 5-8 seconds long." Observed range
+  in tests: 10-15 seconds. No documented route to a longer single video.
+- **Limit: 2 generations per 24-hour period per account** (docs, and
+  observed: after the 2nd generation the send button reads "Daily usage
+  limit reached" with a reset countdown). An Edit submission also counts
+  as a full generation.
+- The **Edit button is not an extender**: it attaches the video as a
+  reference file above the prompt box, and submitting is a fresh Battle
+  generation — 2 new videos, quota charged. In the test the character
+  design carried over, but the two results flipped orientation randomly
+  (one vertical, one landscape) and the narration recycled the original
+  script's lines instead of speaking only the new instruction.
+- Consequence: long episodes come from the agent chat route steering the
+  duration (observed 15s and 30s), or from chaining short generations and
+  joining them locally with `tools/stitch.py` — never from one direct
+  video-box generation.
+
 ## Character consistency in Clip-Chain Mode (the three locks)
 
 1. **Verbatim character block.** Every generation prompt must contain the

@@ -45,3 +45,20 @@ panjang lurus, tahi lalat kecil di pipi kanan, memakai kaos hitam polos.
 VOICE BLOCK (Mode A):
 Narator wanita Indonesia bersuara lembut dan pelan, tempo lambat, nada
 menegangkan, sering berbisik di momen seram.
+
+---
+
+## 4. Dimas & Rian (live-action style horror pair, film "Jangan Jawab")
+
+CHARACTER BLOCK:
+Dua pria muda Indonesia di kamar kos yang sama sepanjang film. DIMAS, 22
+tahun, rambut hitam pendek rapi, kulit sawo matang, memakai kaos hitam
+polos, berani dan sok tenang. RIAN, 21 tahun, rambut hitam agak gondrong
+berantakan, kulit lebih pucat, memakai hoodie abu tua, penakut. Lokasi
+tetap: kamar kos sempit, jam 3 pagi, satu-satunya cahaya lampu meja kuning
+redup, ada lemari kayu tua di sudut ruangan dan kasur di tengah.
+
+VOICE BLOCKS (Mode A / Film Mode):
+DIMAS berbicara dengan suara pria muda Indonesia yang rendah, tenang, dan
+percaya diri. RIAN berbicara dengan suara pria muda Indonesia yang lebih
+tinggi, gugup, dan sering berbisik.

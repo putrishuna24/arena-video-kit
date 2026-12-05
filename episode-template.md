@@ -4,6 +4,7 @@
 
 ```
 MODE: FILM
+FORMAT: landscape 16:9 (regular video, NOT a Short)
 TITLE: (...)
 CHARACTER: (which block from characters.md)
 VOICE: id-ID-GadisNeural (female) / id-ID-ArdiNeural (male)

@@ -50,6 +50,8 @@ voice, same world.
 ## Film Mode — one 1-minute film (use when the brief says FILM)
 
 A film is 6 clips x 10 seconds joined into ONE video of ~60 seconds.
+**Format: landscape 16:9.** Films are regular videos, NOT Shorts — never
+make a film vertical. (Single short episodes are the opposite: 9:16.)
 
 **Voice rule (owner's decision): the voice is Arena's own generated voice,
 the same in every clip.** Arena has no voice-lock setting — the voice is

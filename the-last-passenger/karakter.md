@@ -18,12 +18,12 @@ Blok ini wajib sama persis di setiap script episode. Jangan diubah tanpa keputus
 
 ## Nadia
 
-Tokoh utama. Perempuan Indonesia 28 tahun, wajah Asia Tenggara khas Indonesia, kulit sawo matang cerah, rambut hitam panjang bergelombang, memakai blazer biru navy, kaos putih, dan ransel hitam, persis seperti gambar referensi. Pulang kerja lembur, naik kereta terakhir. Awalnya tenang dan logis, lama-lama panik tapi tetap berusaha berpikir jernih. Suara: perempuan dewasa Indonesia, berbisik saat takut.
+Tokoh utama. Perempuan Indonesia 28 tahun, wajah Asia Tenggara khas Indonesia, rambut hitam panjang bergelombang, memakai blazer biru navy, kaos putih, dan ransel hitam, persis seperti gambar referensi. Pulang kerja lembur, naik kereta terakhir. Awalnya tenang dan logis, lama-lama panik tapi tetap berusaha berpikir jernih. Suara: perempuan dewasa Indonesia, berbisik saat takut.
 
 ## Harun, si kondektur
 
-Pria Indonesia 55 tahun, wajah khas Jawa, kulit sawo matang, rambut hitam pendek, memakai seragam kondektur biru tua dan topi petugas. Terlalu tenang, selalu tersenyum tipis, jawabannya selalu pendek dan sama. Tidak pernah terlihat terkejut. Suara: pria paruh baya yang datar dan sopan.
+Pria Indonesia 55 tahun, wajah khas Jawa, rambut hitam pendek, memakai seragam kondektur biru tua dan topi petugas. Terlalu tenang, selalu tersenyum tipis, jawabannya selalu pendek dan sama. Tidak pernah terlihat terkejut. Suara: pria paruh baya yang datar dan sopan.
 
 ## Kakek ujung gerbong
 
-Pria Indonesia sekitar 70 tahun, wajah Jawa keriput, kulit sawo matang gelap, rambut putih tipis, memakai jas hitam lusuh. Selalu duduk di kursi paling ujung gerbong, menatap ke arah Nadia. Namanya belum diketahui dan itu disengaja.
+Pria Indonesia sekitar 70 tahun, wajah Jawa keriput, rambut putih tipis, memakai jas hitam lusuh. Selalu duduk di kursi paling ujung gerbong, menatap ke arah Nadia. Namanya belum diketahui dan itu disengaja.
